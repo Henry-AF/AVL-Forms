@@ -1,10 +1,12 @@
 import { Suspense } from "react";
 import Image from "next/image";
+import { connection } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { EVENTO } from "@/lib/inscricao";
 import { Formulario } from "./formulario";
 
 async function inscricoesEncerradas() {
+  await connection(); // consulta a cada visita, nunca no build
   try {
     const { data } = await supabaseAdmin().from("evento").select("encerra_em").single();
     return data ? new Date(data.encerra_em) <= new Date() : false;
