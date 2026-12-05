@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
+/* Tokens do DESIGN.md */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --azul: #1e437a;
+  --azul-fundo: #16396e;
+  --marinho: #14235a;
+  --laranja: #ec6532;
+  --amarelo: #f4de5a;
+  --amarelo-claro: #fae691;
+  --creme: #f2e6d8;
+  --preto: #0d0e10;
+  --borda-campo: #6b6359;
+  --erro: #8f1022;
+  --desab-fundo: #ddd3c6;
+  --desab-texto: #5c554c;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-azul: var(--azul);
+  --color-azul-fundo: var(--azul-fundo);
+  --color-marinho: var(--marinho);
+  --color-laranja: var(--laranja);
+  --color-amarelo: var(--amarelo);
+  --color-amarelo-claro: var(--amarelo-claro);
+  --color-creme: var(--creme);
+  --color-preto: var(--preto);
+  --color-borda-campo: var(--borda-campo);
+  --color-erro: var(--erro);
+  --color-desab-fundo: var(--desab-fundo);
+  --color-desab-texto: var(--desab-texto);
+  --font-display: var(--font-anton), Impact, sans-serif;
+  --font-corpo: var(--font-antonio), sans-serif;
+  --font-sinal: var(--font-archivo), system-ui, sans-serif;
+  --font-pincel: var(--font-marker), cursive;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--azul);
+  /* Grão: imagem pequena repetida, não filtro. */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.35'/></svg>");
+  color: var(--preto);
+  font-family: var(--font-archivo), system-ui, sans-serif;
+}
+
+/* Cantos retos e sem sombra em tudo. */
+*, *::before, *::after { border-radius: 0; box-shadow: none; }
+
+/* Foco: 3px azul, afastado 2px. */
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+.sobre-azul :focus-visible { outline-color: var(--creme); }
+
+.campo {
+  width: 100%;
+  background: #fff;
+  border: 2px solid var(--borda-campo);
+  color: var(--preto);
+  padding: 12px 14px;
+  font-size: 1rem;
+  min-height: 48px;
+}
+.campo[aria-invalid="true"] { border-color: var(--erro); }
+.campo:disabled { background: var(--desab-fundo); color: var(--desab-texto); }
+
+.botao {
+  background: var(--laranja);
+  color: var(--preto);
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 0;
+  cursor: pointer;
+}
+.botao:disabled { background: var(--desab-fundo); color: var(--desab-texto); cursor: not-allowed; }
+
+.mensagem-erro { color: var(--erro); font-size: .875rem; font-weight: 600; margin-top: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
 }
