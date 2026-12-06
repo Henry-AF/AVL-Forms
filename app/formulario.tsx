@@ -27,8 +27,8 @@ function Campo({
 }: { id: string; rotulo: string; erro?: string; children: React.ReactNode; ajuda?: string }) {
   return (
     <div>
-      <label htmlFor={id} className="block font-sinal text-sm font-extrabold">{rotulo}</label>
-      {ajuda && <p id={`${id}-ajuda`} className="mt-1 text-sm text-preto/80">{ajuda}</p>}
+      <label htmlFor={id} className="block text-sm font-bold">{rotulo}</label>
+      {ajuda && <p id={`${id}-ajuda`} className="mt-1 text-sm text-cinza">{ajuda}</p>}
       <div className="mt-1.5">{children}</div>
       {erro && <p id={`${id}-erro`} role="alert" className="mensagem-erro">{erro}</p>}
     </div>
@@ -124,8 +124,8 @@ export function Formulario() {
       </Campo>
 
       {menor && (
-        <fieldset className="space-y-6 border-2 border-preto p-4">
-          <legend className="px-2 font-sinal text-sm font-black uppercase">Responsável (menor de 18 anos)</legend>
+        <fieldset className="space-y-6 rounded-md border-2 border-borda p-4">
+          <legend className="px-2 font-display text-xs font-semibold uppercase tracking-wide text-ciano">Responsável (menor de 18 anos)</legend>
           <Campo id="responsavel_nome" rotulo="Nome do responsável" erro={msg("responsavel_nome")}>
             <input {...register("responsavel_nome")} {...props("responsavel_nome")} className="campo" />
           </Campo>
@@ -140,11 +140,11 @@ export function Formulario() {
 
       <div>
         <label className="flex items-start gap-3 text-sm leading-snug">
-          <input type="checkbox" {...register("consentimento")} {...props("consentimento")} className="mt-0.5 size-6 shrink-0 accent-azul" />
+          <input type="checkbox" {...register("consentimento")} {...props("consentimento")} className="mt-0.5 size-6 shrink-0 accent-ciano" />
           <span>
             {menor ? "Eu, responsável, autorizo" : "Autorizo"} o uso dos dados informados, inclusive a igreja que frequento
             (dado sensível), apenas para organizar este evento, conforme o{" "}
-            <Link href="/privacidade" target="_blank" className="font-extrabold underline">aviso de privacidade</Link>.
+            <Link href="/privacidade" target="_blank" className="link">aviso de privacidade</Link>.
           </span>
         </label>
         {msg("consentimento") && <p id="consentimento-erro" role="alert" className="mensagem-erro">{msg("consentimento")}</p>}
@@ -157,7 +157,7 @@ export function Formulario() {
         </>
       )}
 
-      {aviso && <p role="alert" className="border-2 border-erro bg-white p-3 font-semibold text-erro">{aviso}</p>}
+      {aviso && <p role="alert" className="rounded-sm border-2 border-erro bg-preto p-3 font-bold text-erro">{aviso}</p>}
 
       <button type="submit" className="botao w-full" disabled={pendente}>
         {pendente ? "Enviando…" : "Quero me inscrever"}

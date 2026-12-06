@@ -10,10 +10,10 @@ export const EVENTO = {
 } as const;
 
 export const GRUPOS = {
-  vermelho: { nome: "Vermelho", fundo: "#a8142b", texto: "#ffffff" },
-  azul: { nome: "Azul", fundo: "#2f6fd0", texto: "#ffffff" },
-  verde: { nome: "Verde", fundo: "#45b36b", texto: "#0d0e10" },
-  amarelo: { nome: "Amarelo", fundo: "#ffc21a", texto: "#0d0e10" },
+  vermelho: { nome: "Vermelho", fundo: "#d1002c", texto: "#f5f5f7" },
+  azul: { nome: "Azul", fundo: "#0a4de8", texto: "#f5f5f7" },
+  verde: { nome: "Verde", fundo: "#2ee84a", texto: "#050506" },
+  amarelo: { nome: "Amarelo", fundo: "#ffd21a", texto: "#050506" },
 } as const;
 
 export type Cor = keyof typeof GRUPOS;

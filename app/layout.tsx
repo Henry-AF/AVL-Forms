@@ -1,11 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Antonio, Archivo, Permanent_Marker } from "next/font/google";
+import { Space_Grotesk, Unbounded } from "next/font/google";
 import "./globals.css";
 
-const anton = Anton({ variable: "--font-anton", weight: "400", subsets: ["latin"] });
-const antonio = Antonio({ variable: "--font-antonio", weight: "700", subsets: ["latin"] });
-const archivo = Archivo({ variable: "--font-archivo", weight: ["400", "600", "800", "900"], subsets: ["latin"] });
-const marker = Permanent_Marker({ variable: "--font-marker", weight: "400", subsets: ["latin"] });
+const unbounded = Unbounded({ variable: "--font-unbounded", weight: ["600", "800"], subsets: ["latin"] });
+const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", weight: ["400", "700"], subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Inscrição — AVL Avalanche",
@@ -13,13 +11,13 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-export const viewport: Viewport = { themeColor: "#1e437a" };
+export const viewport: Viewport = { themeColor: "#050506" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${anton.variable} ${antonio.variable} ${archivo.variable} ${marker.variable}`}
+      className={`${unbounded.variable} ${spaceGrotesk.variable}`}
     >
       <body className="min-h-dvh">{children}</body>
     </html>

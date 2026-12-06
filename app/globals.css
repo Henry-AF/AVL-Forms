@@ -1,85 +1,119 @@
 @import "tailwindcss";
 
-/* Tokens do DESIGN.md */
+/* Tokens do Design do Avalanche: fluido neon sobre preto. */
 :root {
-  --azul: #1e437a;
-  --azul-fundo: #16396e;
-  --marinho: #14235a;
-  --laranja: #ec6532;
-  --amarelo: #f4de5a;
-  --amarelo-claro: #fae691;
-  --creme: #f2e6d8;
-  --preto: #0d0e10;
-  --borda-campo: #6b6359;
-  --erro: #8f1022;
-  --desab-fundo: #ddd3c6;
-  --desab-texto: #5c554c;
+  --preto: #050506;
+  --carvao: #141417;
+  --petroleo: #043141;
+  --petroleo-claro: #064c63;
+  --branco: #f5f5f7;
+  --cinza: #a5a5ad;
+  --magenta: #ec0a80;
+  --ciano: #10c7e0;
+  --laranja: #f85a11;
+  --violeta: #5a05ee;
+  --erro: #ff6b7a;
+  --borda: #6e6e78;
+  --desab-fundo: #2a2a30;
+  --desab-texto: #a5a5ad;
+
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --brilho: 0 0 32px #ec0a8066;
+
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-azul: var(--azul);
-  --color-azul-fundo: var(--azul-fundo);
-  --color-marinho: var(--marinho);
-  --color-laranja: var(--laranja);
-  --color-amarelo: var(--amarelo);
-  --color-amarelo-claro: var(--amarelo-claro);
-  --color-creme: var(--creme);
   --color-preto: var(--preto);
-  --color-borda-campo: var(--borda-campo);
+  --color-carvao: var(--carvao);
+  --color-petroleo: var(--petroleo);
+  --color-petroleo-claro: var(--petroleo-claro);
+  --color-branco: var(--branco);
+  --color-cinza: var(--cinza);
+  --color-magenta: var(--magenta);
+  --color-ciano: var(--ciano);
+  --color-laranja: var(--laranja);
+  --color-violeta: var(--violeta);
   --color-erro: var(--erro);
-  --color-desab-fundo: var(--desab-fundo);
-  --color-desab-texto: var(--desab-texto);
-  --font-display: var(--font-anton), Impact, sans-serif;
-  --font-corpo: var(--font-antonio), sans-serif;
-  --font-sinal: var(--font-archivo), system-ui, sans-serif;
-  --font-pincel: var(--font-marker), cursive;
+  --color-borda: var(--borda);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --font-display: var(--font-unbounded), system-ui, sans-serif;
+  --font-texto: var(--font-space-grotesk), system-ui, sans-serif;
 }
 
 body {
-  background-color: var(--azul);
-  /* Grão: imagem pequena repetida, não filtro. */
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.35'/></svg>");
-  color: var(--preto);
-  font-family: var(--font-archivo), system-ui, sans-serif;
+  background-color: var(--preto);
+  color: var(--branco);
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  line-height: 1.5;
 }
 
-/* Cantos retos e sem sombra em tudo. */
-*, *::before, *::after { border-radius: 0; box-shadow: none; }
+/* Fluxo holográfico entrando pelo canto superior, escurecendo para o preto
+   limpo onde fica o conteúdo. Camada fixa (funciona no iOS). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, #05050680 0%, #050506c0 40%, #050506f2 75%),
+    url("/fundo-avalanche.jpg") center top / cover no-repeat;
+  pointer-events: none;
+}
 
-/* Foco: 3px azul, afastado 2px. */
+/* Gradiente holográfico: decorativo, nunca atrás de texto. */
+.holografico {
+  background: linear-gradient(90deg, var(--magenta), var(--laranja), var(--violeta), var(--ciano));
+}
+
+/* Foco: contorno ciano, afastado 2px. */
 :focus-visible {
-  outline: 3px solid var(--azul);
+  outline: 3px solid var(--ciano);
   outline-offset: 2px;
 }
-.sobre-azul :focus-visible { outline-color: var(--creme); }
+
+.painel {
+  background: var(--carvao);
+  border-radius: var(--radius-md);
+  color: var(--branco);
+}
 
 .campo {
   width: 100%;
-  background: #fff;
-  border: 2px solid var(--borda-campo);
-  color: var(--preto);
+  background: var(--carvao);
+  border: 2px solid var(--borda);
+  border-radius: var(--radius-sm);
+  color: var(--branco);
   padding: 12px 14px;
   font-size: 1rem;
   min-height: 48px;
 }
+.campo::placeholder { color: var(--cinza); opacity: 1; }
+.campo:focus-visible { border-color: var(--ciano); outline-offset: 0; outline-width: 2px; }
 .campo[aria-invalid="true"] { border-color: var(--erro); }
-.campo:disabled { background: var(--desab-fundo); color: var(--desab-texto); }
+.campo:disabled { background: var(--desab-fundo); color: var(--desab-texto); border-color: var(--desab-fundo); }
 
 .botao {
-  background: var(--laranja);
+  background: var(--magenta);
   color: var(--preto);
-  font-family: var(--font-archivo), system-ui, sans-serif;
-  font-weight: 900;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .04em;
   min-height: 52px;
   padding: 0 24px;
   border: 0;
   cursor: pointer;
+  box-shadow: var(--brilho);
 }
-.botao:disabled { background: var(--desab-fundo); color: var(--desab-texto); cursor: not-allowed; }
+.botao:disabled { background: var(--desab-fundo); color: var(--desab-texto); box-shadow: none; cursor: not-allowed; }
 
-.mensagem-erro { color: var(--erro); font-size: .875rem; font-weight: 600; margin-top: 6px; }
+.link { color: var(--ciano); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+.mensagem-erro { color: var(--erro); font-size: .875rem; font-weight: 700; margin-top: 6px; }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
