@@ -9,15 +9,6 @@ export const EVENTO = {
   local: "Av. Pref. Jonas Banks Leite, 827 – Centro, Registro – SP",
 } as const;
 
-export const GRUPOS = {
-  vermelho: { nome: "Vermelho", fundo: "#d1002c", texto: "#f5f5f7" },
-  azul: { nome: "Azul", fundo: "#0a4de8", texto: "#f5f5f7" },
-  verde: { nome: "Verde", fundo: "#2ee84a", texto: "#050506" },
-  amarelo: { nome: "Amarelo", fundo: "#ffd21a", texto: "#050506" },
-} as const;
-
-export type Cor = keyof typeof GRUPOS;
-
 export const somenteDigitos = (v: string) => v.replace(/\D/g, "");
 
 export function formatarTelefone(v: string) {

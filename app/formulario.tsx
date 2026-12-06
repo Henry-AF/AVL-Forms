@@ -15,7 +15,7 @@ import {
 const UFS = ["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
 
 const MENSAGENS = {
-  duplicado: "Você já está inscrito. Se esqueceu seu grupo, fale com a organização no evento.",
+  duplicado: "Você já está inscrito. Nos vemos no evento!",
   encerrado: "As inscrições estão encerradas.",
   lotado: "As vagas acabaram.",
   robo: "Não foi possível confirmar que você não é um robô. Recarregue a página e tente de novo.",

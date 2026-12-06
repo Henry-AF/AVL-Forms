@@ -22,7 +22,7 @@ export default function Privacidade() {
         </section>
         <section>
           <h2 className="font-display text-sm font-semibold uppercase tracking-wide text-ciano">Para quê</h2>
-          <p>Organizar o evento: dividir os participantes em grupos por cor, conferir a lista na entrada e entender o perfil do público (faixa etária, cidades e igrejas).</p>
+          <p>Organizar o evento: conferir a lista na entrada e entender o perfil do público (faixa etária, cidades e igrejas).</p>
         </section>
         <section>
           <h2 className="font-display text-sm font-semibold uppercase tracking-wide text-ciano">Dado sensível</h2>
