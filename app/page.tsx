@@ -20,8 +20,8 @@ async function Painel() {
   if (await inscricoesEncerradas()) {
     return (
       <div role="status" className="py-8 text-center">
-        <p className="font-display text-4xl uppercase leading-none">Inscrições encerradas</p>
-        <p className="mt-3">Obrigado pelo interesse. Nos vemos no evento!</p>
+        <p className="font-display text-3xl font-extrabold uppercase leading-tight">Inscrições encerradas</p>
+        <p className="mt-3 text-cinza">Obrigado pelo interesse. Nos vemos no evento!</p>
       </div>
     );
   }
@@ -30,7 +30,7 @@ async function Painel() {
 
 export default function Home() {
   return (
-    <main className="sobre-azul mx-auto flex min-h-dvh max-w-xl flex-col overflow-hidden pb-14 text-creme">
+    <main className="mx-auto flex min-h-dvh max-w-xl flex-col pb-14">
       <Image
         src="/participantes.png"
         alt="Participantes do evento: Lucão, Pr. Jeff e DJ Maqvi"
@@ -40,35 +40,32 @@ export default function Home() {
         sizes="(min-width: 576px) 576px, 100vw"
         className="h-auto w-full"
       />
+      <div aria-hidden className="holografico h-1 w-full" />
 
       <div className="px-6 sm:px-14">
-        <header className="mt-8 flex items-start justify-between">
-          <p className="font-display text-5xl uppercase leading-[0.92] text-amarelo">{EVENTO.dia}</p>
-          <p className="font-display text-5xl uppercase leading-[0.92] text-amarelo">{EVENTO.hora}</p>
+        <header className="mt-8 flex items-baseline justify-between font-display text-3xl font-extrabold uppercase text-ciano sm:text-4xl">
+          <p>{EVENTO.dia}</p>
+          <p>{EVENTO.hora}</p>
         </header>
 
-        <div className="relative mt-10">
-          {/* cunha laranja sangrando pela borda, atrás do título */}
-          <div aria-hidden className="pointer-events-none absolute -right-24 top-8 h-32 w-[130%] origin-right -rotate-12 bg-laranja" />
-          <h1 className="relative -rotate-3 bg-laranja px-4 py-3 font-display text-6xl uppercase leading-[0.92] text-preto sm:text-7xl">
-            Inscrição
-            <span className="block text-4xl sm:text-5xl">{EVENTO.nome}</span>
-          </h1>
-        </div>
+        <h1 className="mt-8 font-display text-5xl font-extrabold uppercase leading-[1.05] sm:text-6xl">
+          Inscrição
+          <span className="mt-2 block text-3xl font-semibold text-magenta sm:text-4xl">{EVENTO.nome}</span>
+        </h1>
 
-        <p className="mt-8 text-lg font-semibold leading-snug">
-          <span className="block font-display text-2xl uppercase tracking-wide text-amarelo">Local</span>
+        <p className="mt-8 text-lg leading-snug">
+          <span className="block font-display text-sm font-semibold uppercase tracking-widest text-ciano">Local</span>
           {EVENTO.local}
         </p>
 
-        <section className="mt-10 bg-creme p-6 text-preto">
-          <Suspense fallback={<p role="status" className="py-8 text-center font-semibold">Carregando…</p>}>
+        <section className="painel mt-10 p-6">
+          <Suspense fallback={<p role="status" className="py-8 text-center font-bold">Carregando…</p>}>
             <Painel />
           </Suspense>
         </section>
 
         <footer className="mt-8 text-sm">
-          <a href="/privacidade" className="font-extrabold underline">Aviso de privacidade</a>
+          <a href="/privacidade" className="link">Aviso de privacidade</a>
         </footer>
       </div>
     </main>

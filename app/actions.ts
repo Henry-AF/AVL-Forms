@@ -1,6 +1,5 @@
 "use server";
 
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import {
@@ -40,35 +39,25 @@ export async function enviarInscricao(
 
   if (!(await verificarTurnstile(turnstileToken))) return { ok: false, tipo: "robo" };
 
-  const { data, error } = await supabaseAdmin()
-    .rpc("inscrever", {
-      p_nome: v.nome,
-      p_data_nascimento: v.data_nascimento,
-      p_igreja: v.igreja,
-      p_cidade: v.cidade,
-      p_uf: v.uf,
-      p_contato: v.contato,
-      p_responsavel_nome: v.responsavel_nome || null,
-      p_responsavel_contato: somenteDigitos(v.responsavel_contato) || null,
-      p_consentimento_versao: CONSENTIMENTO_VERSAO,
-    })
-    .single<{ status: string; cor: string | null }>();
+  const { data: status, error } = await supabaseAdmin().rpc("inscrever", {
+    p_nome: v.nome,
+    p_data_nascimento: v.data_nascimento,
+    p_igreja: v.igreja,
+    p_cidade: v.cidade,
+    p_uf: v.uf,
+    p_contato: v.contato,
+    p_responsavel_nome: v.responsavel_nome || null,
+    p_responsavel_contato: somenteDigitos(v.responsavel_contato) || null,
+    p_consentimento_versao: CONSENTIMENTO_VERSAO,
+  });
 
   // Nunca registrar dados pessoais em log.
-  if (error || !data) return { ok: false, tipo: "erro" };
+  if (error || typeof status !== "string") return { ok: false, tipo: "erro" };
 
-  if (data.status === "duplicado") return { ok: false, tipo: "duplicado" };
-  if (data.status === "encerrado") return { ok: false, tipo: "encerrado" };
-  if (data.status === "lotado") return { ok: false, tipo: "lotado" };
-  if (data.status !== "ok" || !data.cor) return { ok: false, tipo: "erro" };
+  if (status === "duplicado") return { ok: false, tipo: "duplicado" };
+  if (status === "encerrado") return { ok: false, tipo: "encerrado" };
+  if (status === "lotado") return { ok: false, tipo: "lotado" };
+  if (status !== "ok") return { ok: false, tipo: "erro" };
 
-  // A cor só é mostrada nesta resposta: cookie curto, lido pela confirmação.
-  (await cookies()).set("avl_cor", `${data.cor}|${encodeURIComponent(v.nome.split(/\s+/)[0])}`, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    maxAge: 60 * 30,
-    path: "/",
-  });
-  redirect("/confirmacao");
+  redirect("/obrigado");
 }
