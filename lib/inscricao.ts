@@ -5,7 +5,7 @@ export const CONSENTIMENTO_VERSAO = "2026-12-v1";
 export const EVENTO = {
   nome: "AVL Avalanche",
   dia: "19 DEZ",
-  hora: "17h",
+  hora: "18h",
   local: "Av. Pref. Jonas Banks Leite, 827 – Centro, Registro – SP",
 } as const;
 

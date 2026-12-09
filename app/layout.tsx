@@ -7,7 +7,7 @@ const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", weight: [
 
 export const metadata: Metadata = {
   title: "Inscrição — AVL Avalanche",
-  description: "Inscreva-se no AVL Avalanche, dia 19/12 às 17h.",
+  description: "Inscreva-se no AVL Avalanche, dia 19/12 às 18h.",
   robots: { index: false },
 };
 
