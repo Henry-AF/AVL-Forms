@@ -17,7 +17,7 @@ export default function Obrigado() {
 
       <section className="painel mt-10 p-6 text-lg">
         <p>
-          Nos vemos no <strong>{EVENTO.nome}</strong>, dia <strong>19/12 às 17h</strong>.
+          Nos vemos no <strong>{EVENTO.nome}</strong>, dia <strong>19/12 às 18h</strong>.
         </p>
         <p className="mt-4">
           <span className="block font-display text-sm font-semibold uppercase tracking-widest text-ciano">Local</span>
