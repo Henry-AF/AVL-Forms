@@ -3,6 +3,9 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "vars": { "NEXT_PUBLIC_SUPABASE_URL": "https://egmvcknlodcyputalust.supabase.co" },
+  "vars": {
+    "NEXT_PUBLIC_SUPABASE_URL": "https://egmvcknlodcyputalust.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_SDi4aE7F0iVywfm96jq7Og_BQfVVUD4"
+  },
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" }
 }
