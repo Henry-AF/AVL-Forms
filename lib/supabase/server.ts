@@ -14,8 +14,9 @@ export function supabaseConfig() {
  * Lê os dados pelas políticas de RLS: só quem está em `organizadores` vê as inscrições.
  */
 export async function supabaseSessao() {
-  const { url, key } = supabaseConfig();
+  // Lê os cookies antes de tudo: marca a rota como dinâmica (nunca pré-renderizada no build).
   const loja = await cookies();
+  const { url, key } = supabaseConfig();
   return createServerClient(url, key, {
     cookies: {
       getAll: () => loja.getAll(),
